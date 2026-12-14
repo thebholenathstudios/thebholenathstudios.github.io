@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Bholenath Studios</title>
+<style>
+  * { box-sizing: border-box; }
+  html, body { margin:0; padding:0; background:#05030f; color:#e8e2d4; font-family: Georgia, 'Times New Roman', serif; overflow-x:hidden; }
+  html { scroll-behavior:smooth; }
+  #stars { position:fixed; inset:0; z-index:0; }
+  .veil { position:relative; z-index:1; background:radial-gradient(ellipse at 50% 0%, rgba(64,32,110,.35), rgba(5,3,15,0) 60%); }
+  nav { position:sticky; top:0; z-index:5; background:rgba(5,3,15,.88); backdrop-filter:blur(6px);
+        border-bottom:1px solid rgba(233,185,73,.35); padding:.55rem .5rem; text-align:left;
+        overflow-x:auto; overflow-y:hidden; white-space:nowrap; -webkit-overflow-scrolling:touch;
+        scrollbar-width:none; }
+  nav::-webkit-scrollbar { display:none; }
+  nav a { color:#cfc39f; text-decoration:none; letter-spacing:.14em; font-size:.72rem; text-transform:uppercase;
+          margin:0 .45rem; white-space:nowrap; line-height:2; }
+  nav a:hover { color:#E9B949; }
+  header { text-align:center; padding:2.6rem 1rem 1rem; }
+  .yantra { width:min(190px,44vw); height:auto; display:block; margin:0 auto; filter:drop-shadow(0 0 18px rgba(233,185,73,.45)); }
+  .yantra .draw { stroke-dasharray:1200; stroke-dashoffset:1200; animation:draw 3.2s ease forwards; }
+  .yantra .draw2 { stroke-dasharray:1200; stroke-dashoffset:1200; animation:draw 3.2s .5s ease forwards; }
+  .yantra .draw3 { stroke-dasharray:1200; stroke-dashoffset:1200; animation:draw 3.2s 1s ease forwards; }
+  @keyframes draw { to { stroke-dashoffset:0; } }
+  .yantra .spin { transform-origin:200px 200px; animation:spin 90s linear infinite; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  h1 { margin:.4rem 0 .2rem; font-size:clamp(2rem,7vw,3.6rem); letter-spacing:.14em;
+       background:linear-gradient(100deg,#8a6420 0%,#E9B949 25%,#fff3c4 50%,#E9B949 75%,#8a6420 100%);
+       background-size:200% 100%; -webkit-background-clip:text; background-clip:text; color:transparent;
+       animation:shimmer 6s linear infinite; }
+  @keyframes shimmer { to { background-position:200% 0; } }
+  .presents { font-style:italic; color:#cfc39f; letter-spacing:.2em; margin:0 0 .6rem; animation:fadein 2s 1.2s ease both; }
+  .tag { color:#b9a86a; letter-spacing:.34em; font-size:.78rem; text-transform:uppercase; animation:fadein 2s 1.6s ease both; }
+  @keyframes fadein { from { opacity:0; transform:translateY(8px);} to { opacity:1; transform:none;} }
+  .splashvid { width:min(860px,94vw); display:block; margin:1.6rem auto 0; border-radius:10px;
+               border:1px solid rgba(233,185,73,.55); background:#05030f;
+               box-shadow:0 0 54px rgba(233,185,73,.30), 0 18px 50px rgba(0,0,0,.6); }
+  main { max-width:1080px; margin:0 auto; padding:1rem 1.2rem 3rem; }
+  section { margin:3.4rem 0; text-align:center; scroll-margin-top:4.5rem; }
+  h2 { color:#E9B949; letter-spacing:.1em; font-size:clamp(1.3rem,4vw,1.9rem); margin:.2rem 0 .6rem; text-shadow:0 0 22px rgba(233,185,73,.35); }
+  .rule { width:120px; height:2px; margin:.4rem auto 1rem; background:linear-gradient(90deg,transparent,#E9B949,transparent); }
+  p.lede { max-width:36rem; margin:.3rem auto; line-height:1.6; }
+  .quote { font-style:italic; color:#cfc39f; }
+  .poster { width:min(430px,86vw); border-radius:10px; border:1px solid rgba(233,185,73,.55);
+            box-shadow:0 0 44px rgba(233,185,73,.28), 0 18px 50px rgba(0,0,0,.6); margin:1rem auto; display:block;
+            transition:transform .35s ease, box-shadow .35s ease; }
+  .poster:hover { transform:scale(1.02); box-shadow:0 0 64px rgba(233,185,73,.45), 0 22px 60px rgba(0,0,0,.65); }
+  .duo { display:flex; flex-wrap:wrap; gap:1.4rem; justify-content:center; align-items:flex-start; margin-top:1.2rem; }
+  .duo figure { margin:0; }
+  .cover { width:min(300px,78vw); border-radius:8px; border:1px solid rgba(233,185,73,.5); display:block;
+           box-shadow:0 0 34px rgba(233,185,73,.22), 0 14px 40px rgba(0,0,0,.6);
+           transition:transform .3s ease, box-shadow .3s ease; }
+  .cover:hover { transform:translateY(-6px) scale(1.02); box-shadow:0 0 48px rgba(233,185,73,.42), 0 20px 44px rgba(0,0,0,.6); }
+  .shot { width:min(560px,92vw); border-radius:10px; border:1px solid rgba(233,185,73,.5); display:block; margin:1rem auto;
+          box-shadow:0 0 40px rgba(233,185,73,.24), 0 16px 44px rgba(0,0,0,.6); }
+  figcaption { margin-top:.5rem; font-size:.82rem; letter-spacing:.12em; color:#cfc39f; text-transform:uppercase; }
+  .decks { display:flex; flex-wrap:wrap; gap:1.1rem; justify-content:center; margin-top:1.2rem; }
+  .deck { width:150px; margin:0; }
+  .deck img { width:100%; border-radius:8px; border:1px solid rgba(233,185,73,.4); box-shadow:0 10px 28px rgba(0,0,0,.55);
+              transition:transform .3s ease, box-shadow .3s ease; }
+  .deck:hover img { transform:translateY(-8px) scale(1.04); box-shadow:0 0 34px rgba(233,185,73,.5), 0 18px 34px rgba(0,0,0,.6); }
+  a { color:#E9B949; }
+  .links p { margin:.35rem 0; }
+  footer { text-align:center; color:#8d8570; font-size:.85rem; padding:0 1rem 2.6rem; position:relative; z-index:1; line-height:1.7; }
+  .badge { display:inline-block; border:1px solid rgba(233,185,73,.6); color:#E9B949; border-radius:999px;
+           padding:.3rem .9rem; letter-spacing:.22em; font-size:.72rem; text-transform:uppercase; margin-top:.8rem;
+           box-shadow:0 0 18px rgba(233,185,73,.25) inset; }
+  @media (max-width:480px){ nav a { font-size:.64rem; margin:0 .3rem; } section { margin:2.6rem 0; } }
+  .tracks { max-width:560px; margin:1.4rem auto 0; text-align:left; }
+  .track { border:1px solid rgba(233,185,73,.35); border-radius:10px; padding:.8rem 1rem; margin:.7rem 0; background:rgba(233,185,73,.04); box-shadow:0 8px 24px rgba(0,0,0,.4); }
+  .track h3 { margin:.1rem 0 .2rem; color:#E9B949; font-size:1rem; letter-spacing:.05em; font-family:Georgia,serif; }
+  .track p { margin:.1rem 0 .5rem; color:#cfc39f; font-size:.85rem; }
+  .track audio { width:100%; height:38px; }
+</style>
+</head>
+<body>
+<canvas id="stars"></canvas>
+<div class="veil">
+<nav>
+  <a href="#asura">ASURA</a><a href="#tarot">Tarot</a><a href="#apex">Midnight Apex</a><a href="#wraith">The Wraith</a><a href="#hour">The Eleventh Hour</a><a href="#books">Books</a><a href="#colleen">Colleen Copp</a><a href="#music">Music</a><a href="#films">Films</a><a href="#privacy">Privacy</a>
+</nav>
+<header>
+  <svg class="yantra" viewBox="0 0 400 400" aria-hidden="true">
+    <g fill="none" stroke="#E9B949" stroke-width="2">
+      <rect class="draw" x="70" y="70" width="260" height="260"/>
+      <rect class="draw2" x="88" y="88" width="224" height="224" opacity=".65"/>
+      <g class="spin">
+        <circle class="draw2" cx="200" cy="200" r="118" opacity=".8"/>
+        <circle class="draw3" cx="200" cy="200" r="86" opacity=".6"/>
+        <polygon class="draw" points="200,92 294,254 106,254"/>
+        <polygon class="draw2" points="200,308 106,146 294,146"/>
+        <polygon class="draw3" points="200,128 258,230 142,230" opacity=".8"/>
+        <polygon class="draw3" points="200,272 142,170 258,170" opacity=".8"/>
+      </g>
+      <circle cx="200" cy="200" r="7" fill="#E9B949" stroke="none"/>
+      <path class="draw" d="M200 40 v30 M200 330 v30 M40 200 h30 M330 200 h30"/>
+    </g>
+  </svg>
+  <h1>BHOLENATH STUDIOS</h1>
+  <p class="presents">presents</p>
+  <p class="tag">Games &middot; Tarot Systems &middot; Music</p>
+  <span class="badge">Est. Columbus, Ohio</span>
+  <video class="splashvid" autoplay muted loop playsinline poster="img/studio_poster.jpg">
+    <source src="video/studio_splash.mp4" type="video/mp4">
+  </video>
+</header>
+
+<main>
+  <section id="asura">
+    <h2>ASURA: THE CHANNELER</h2>
+    <div class="rule"></div>
+    <img class="poster" src="img/asura_poster.jpg" alt="ASURA: The Channeler — the eleven avatars">
+    <p class="lede">An arcade survivors bullet-hell rooted in the Vedic tradition. Channel eleven avatars, stand against the asuras across twelve stages, and <em>Release</em> every soul you meet — in the turning of the wheel, nothing is destroyed for good.</p>
+    <p class="lede"><strong>Coming first to Google Play.</strong></p>
+  </section>
+
+  <section id="tarot">
+    <h2>THE TAROT SERIES</h2>
+    <div class="rule"></div>
+    <p class="lede">One tarot system, many cultures — educational decks that teach as they read. The same engine, the same rite, a different soul in every deck.</p>
+    <div class="decks">
+      <figure class="deck"><img src="img/back_hindu.jpg" alt="The Hindu Tarot card back"><figcaption>Hindu</figcaption></figure>
+      <figure class="deck"><img src="img/back_haitian.jpg" alt="The Haitian Hoodoo Tarot card back"><figcaption>Haitian Hoodoo</figcaption></figure>
+      <figure class="deck"><img src="img/back_egyptian.jpg" alt="The Egyptian Tarot card back"><figcaption>Egyptian</figcaption></figure>
+      <figure class="deck"><img src="img/back_norse.jpg" alt="The Norse Tarot card back"><figcaption>Norse</figcaption></figure>
+      <figure class="deck"><img src="img/back_japanese.jpg" alt="The Japanese Tarot card back"><figcaption>Japanese</figcaption></figure>
+    </div>
+    <p class="lede" style="margin-top:1.2rem;"><strong>Coming first to Google Play.</strong></p>
+  </section>
+
+  <section id="apex">
+    <h2>MIDNIGHT APEX</h2>
+    <div class="rule"></div>
+    <p class="lede">A teenage street racer descended from Oda Nobunaga takes the mountain-pass crown from a masked rival — then loses everything to her twin brother, climbs back machine by machine, and discovers his gift was bought with a demon pact on his own bloodline.</p>
+    <p class="lede"><em>Initial D</em> crossed with <em>Drive Angry</em> — in the creator's words, <span class="quote">"a new racing supernatural: Samurai Champloo hip-hop driving anime."</span> Ren Takahashi carries one white-and-black livery and the number 77 into every discipline he enters: touge, rally, motocross, powerboats, Formula 1, stock cars. Every rivalry ends in respect — even revenge obeys the honor code.</p>
+    <div class="duo">
+      <figure><img class="cover" src="img/apex_cover.jpg" alt="Midnight Apex manga — Chapter Zero: The Fall Before the Climb, cover"><figcaption>The Manga — Chapter Zero</figcaption></figure>
+      <figure><img class="cover" src="img/apex_page.jpg" alt="Midnight Apex manga — Chapter Zero opening page, Festival Internacional del Desierto"><figcaption>Chapter Zero — Opening Page</figcaption></figure>
+    </div>
+    <img class="shot" src="img/apex_rise.jpg" alt="Midnight Apex Episode 3, The Rise of Ren — Ren and Axel Voss airborne on motocross bikes">
+    <p class="lede">Born from the music: every episode begins as a track from the catalog, and the manga and the films are built on the beat. Season 1 is produced as films and manga, with the saga's road running from the street to the fate of humanity itself.</p>
+  </section>
+
+  <section id="wraith">
+    <h2>THE WRAITH</h2>
+    <div class="rule"></div>
+    <p class="lede">A gothic ink graphic novel. Warith and his allies — Bramm the lamplighter and Vesper the bell-ringer — bleed to help him fight the demons under the city. Issue 1: <em>The Hours the Dead Keep</em>.</p>
+    <div class="duo">
+      <figure><img class="cover" src="img/wraith_cover.jpg" alt="WRAITH Issue 1 — The Hours the Dead Keep, cover"><figcaption>Issue 1 — The Hours the Dead Keep</figcaption></figure>
+    </div>
+    <img class="shot" src="img/wraith_film.jpg" alt="The WRAITH film — the rain-drowned gothic city">
+    <p class="lede">The Wraith also lives on film — a 90-second proof cut in the same rain-and-ink hand.</p>
+  </section>
+
+  <section id="hour">
+    <h2>THE ELEVENTH HOUR</h2>
+    <div class="rule"></div>
+    <p class="lede">A 90-second noir detective music video in the Dick Tracy / Chester Gould tradition: a 1950s gumshoe duo with powers, fighting supervillains in a rain-and-ink city — black and white, with color let in only where the story bleeds. Cut to the track <em>"Porgy and Bess."</em></p>
+    <img class="shot" src="img/hour_frame.jpg" alt="The Eleventh Hour — the detective in his office, blinds-striped light">
+    <p class="lede">The third franchise of the house: where Midnight Apex races and the Wraith haunts, the Eleventh Hour investigates.</p>
+  </section>
+
+  <section id="books">
+    <h2>BOOKS</h2>
+    <div class="rule"></div>
+    <p class="lede">In print and live on Lulu since October 2026.</p>
+    <div class="duo">
+      <figure><img class="cover" src="img/book_shiva.jpg" alt="Lord Shiva and the Channeler — graphic novel, Chapter One cover art"><figcaption>Lord Shiva and the Channeler</figcaption></figure>
+      <figure><img class="cover" src="img/book_builder.jpg" alt="The Little Builder — A Boy, a Dream, and the Worlds He Built, cover"><figcaption>The Little Builder</figcaption></figure>
+      <figure><img class="cover" src="img/book_builder_coloring.jpg" alt="The Little Builder — Coloring and Adventure Book, cover"><figcaption>The Little Builder — Coloring &amp; Adventure Book</figcaption></figure>
+      <figure><img class="cover" src="img/book_autobiography_centered.jpg" alt="Lord Shiva and the Channeler — the autobiography, cover"><figcaption>Lord Shiva and the Channeler — the Autobiography</figcaption></figure>
+    </div>
+    <p class="lede">The autobiography itself — <strong>Lord Shiva and the Channeler: <em>The Hauntings and Divine Possession by the Hindu God of Destruction</em></strong>, 428 pages, the true story the graphic novel is drawn from. <a href="books/lord_shiva_chapter_one.pdf">Read Chapter One: The First Death, Hell</a> · <a href="https://www.lulu.com/shop/marquan-moorehead-and-colleen-copp/lord-shiva-and-the-channeler/paperback/product-je8qvmd.html">Buy the paperback on Lulu — $27.99</a> · <a href="https://www.lulu.com/shop/marquan-moorehead-and-colleen-copp/lord-shiva-and-the-channeler/ebook/product-95v9wm6.html">ebook — $9.99</a></p>
+    <p class="lede"><strong>Lord Shiva and the Channeler</strong> — the graphic novel: a boy, a god, and the first door opening. <a href="books/lord_shiva_gn_preview.pdf">Read a short preview</a>. <strong>The Little Builder</strong> — <em>A Boy, a Dream, and the Worlds He Built</em>: the children's book of where a builder begins. And its companion, <strong>The Little Builder — Coloring &amp; Adventure Book</strong>: color, imagine, build — mazes, word searches, and castles of your own, from Colleen's hand. <a href="https://www.lulu.com/shop/marquan-moorehead/the-little-builder-a-coloring-and-adventure-book/paperback/product-rm7gdp4.html">Coloring book paperback — $16.99</a> · <a href="https://www.lulu.com/shop/marquan-moorehead/the-little-builder-a-coloring-and-adventure-book/ebook/product-w4nvkky.html">ebook — $5.99</a> · <a href="https://www.lulu.com/shop/marquan-moorehead/the-little-builder/paperback/product-2mgy9p4.html">The Little Builder paperback on Lulu — $19.99</a> · <a href="https://www.lulu.com/shop/marquan-moorehead/the-little-builder/ebook/product-65em8ge.html">ebook — $3.99</a></p>
+  </section>
+
+  <section id="colleen">
+    <h2>COLLEEN COPP</h2>
+    <div class="rule"></div>
+    <p class="lede">Author, hypnotist, and explorer of the seen and unseen — Colleen Copp is this studio's publishing hand and one of its founding voices. She is the editor of <em>Lord Shiva and the Channeler</em>, the creator of <em>The Fairies</em>, and the maker of <em>The Little Builder — Coloring &amp; Adventure Book</em>. The tarot decks carry her reader's eye in their very rules, and when ASURA runs in co-op, she is Player 2. Her own tarot deck app is in the making. This shelf is hers.</p>
+    <figure><img class="cover" src="img/book_consorting_centered.jpg" alt="Consorting with Gods and Goddesses, Volume One — cover"><figcaption>Consorting with Gods and Goddesses — Volume One</figcaption></figure>
+    <p class="lede"><strong>Consorting with Gods and Goddesses — Volume One: <em>Sacred Union, Divine Madness, and the Making of a Mystic</em></strong>. What happens when the divine stops being distant… and becomes personal? Colleen Copp invites you into a journey of relationship, revelation, and radical transformation — unexpected encounters, profound teachings, humor, healing, and a few arguments. <em>The gods are closer than you think.</em></p>
+    <p class="lede"><a href="books/consorting_preview.pdf">Read a short preview</a> · <a href="books/consorting_chapter2_preview.pdf">Preview Chapter 2: Kali Ma</a> · <a href="https://www.lulu.com/shop/colleen-copp/consorting-with-gods-and-goddesses-volume-one/paperback/product-gj5q7ke.html">Buy the paperback on Lulu — $27.99</a> · <a href="https://www.lulu.com/shop/colleen-copp/consorting-with-gods-and-goddesses-volume-one/ebook/product-nv59jrr.html">ebook — $9.99</a></p>
+    <p class="lede"><strong>Colleen's shelf</strong> — her other books, all on Lulu:</p>
+    <p class="lede"><strong>This is Rune</strong> — <a href="https://www.lulu.com/shop/colleen-copp/this-is-rune/paperback/product-8485de2.html">paperback $12.99</a> · <a href="https://www.lulu.com/shop/colleen-copp/this-is-rune/ebook/product-65em8j2.html">ebook $3.99</a><br>
+    <strong>See Where It Takes You</strong> — <a href="https://www.lulu.com/shop/colleen-copp/see-where-it-takes-you/paperback/product-95rk8mj.html">paperback $12.99</a> · <a href="https://www.lulu.com/shop/colleen-copp/see-where-it-takes-you/ebook/product-kvqmdvg.html">ebook $5.99</a><br>
+    <strong>Santa Wasn't There!</strong> — <a href="https://www.lulu.com/shop/colleen-copp/santa-wasnt-there/paperback/product-nvejpkm.html">paperback $12.99</a> · <a href="https://www.lulu.com/shop/colleen-copp/santa-wasnt-there/ebook/product-2m76gpv.html">ebook $3.99</a><br>
+    <strong>Santa Wasn't There! Coloring &amp; Activity Book</strong> — <a href="https://www.lulu.com/shop/colleen-copp/santa-wasnt-there-coloring-activity-book/paperback/product-nvyg9pg.html">paperback $12.99</a> · <a href="https://www.lulu.com/shop/colleen-copp/santa-wasnt-there-coloring-activity-book/ebook/product-e7grwm8.html">ebook $4.99</a><br>
+    <strong>A Turn of Perspective — Christmas Reflections</strong> — <a href="https://www.lulu.com/shop/colleen-copp/a-turn-of-perspective-christmas-reflections/paperback/product-2m79yjy.html">paperback $9.99</a> · <a href="https://www.lulu.com/shop/colleen-copp/a-turn-of-perspective-christmas-reflections/ebook/product-575km4m.html">ebook $5.99</a><br>
+    <strong>Beautifully Mortal</strong> — <a href="https://www.lulu.com/shop/colleen-copp/beautifully-mortal/paperback/product-p68z9ry.html">paperback $9.99</a> · <a href="https://www.lulu.com/shop/colleen-copp/beautifully-mortal/ebook/product-2m7yr82.html">ebook $5.99</a><br>
+    <strong>Chemo With Kari</strong> (with Kari Randall) — <a href="https://www.lulu.com/shop/colleen-copp-and-kari-randall/chemo-with-kari/paperback/product-7k5nmz8.html">paperback $15.99</a> · <a href="https://www.lulu.com/shop/colleen-copp-and-kari-randall/chemo-with-kari/ebook/product-rm2qyry.html">ebook $6.99</a><br>
+    <strong>More Than a Pose</strong> — <a href="https://www.lulu.com/shop/colleen-copp/more-than-a-pose/paperback/product-yvqg6pj.html">paperback $17.99</a> · <a href="https://www.lulu.com/shop/colleen-copp/more-than-a-pose/ebook/product-95vj5j5.html">ebook $7.99</a><br>
+    <strong>Hack Your Mind</strong> — <a href="https://www.lulu.com/shop/colleen-copp/hack-your-mind/paperback/product-q67gk77.html">paperback $14.99</a> · <a href="https://www.lulu.com/shop/colleen-copp/hack-your-mind/ebook/product-57n8d67.html">ebook $6.99</a><br>
+    <strong>The Smoking Puzzle</strong> — <a href="https://www.lulu.com/shop/colleen-copp/the-smoking-puzzle/paperback/product-kv4dvkg.html">paperback $17.00</a> · <a href="https://www.lulu.com/shop/colleen-copp/the-smoking-puzzle/ebook/product-yvqg88j.html">ebook $9.99</a><br>
+    <strong>Taming Your Triggers</strong> — <a href="https://www.lulu.com/shop/colleen-copp/taming-your-triggers/paperback/product-gj5y87g.html">paperback $19.99</a> · <a href="https://www.lulu.com/shop/colleen-copp/taming-your-triggers/ebook/product-e72wnz9.html">ebook $9.99</a></p>
+  </section>
+
+  <section id="music">
+    <h2>MUSIC</h2>
+    <div class="rule"></div>
+    <p class="lede">Everything in this house starts as music. Ledkiaf Da God has produced since 1999 — a catalog of more than 250 beats, sample-heavy, built by hand. The tracks come first; the manga, the films, the tarot decks and the game are what the music becomes when it crosses mediums.</p>
+    <p class="lede"><span class="quote">"Constantly keep creating content constantly."</span> That is the whole business plan.</p>
+    <div class="tracks">
+      <div class="track"><h3>Porgy and Bess</h3><p>The track THE ELEVENTH HOUR is cut to.</p><audio controls preload="none" src="audio/porgy_and_bess.mp3"></audio></div>
+      <div class="track"><h3>Diana Ross</h3><p>The track MIRRORBALL dances to.</p><audio controls preload="none" src="audio/diana_ross.mp3"></audio></div>
+      <div class="track"><h3>Do As I Say</h3><p>The neo-soul romance, in the track itself.</p><audio controls preload="none" src="audio/do_as_i_say.mp3"></audio></div>
+      <div class="track"><h3>I Get Money</h3><p>The track THE RAT RACE runs on.</p><audio controls preload="none" src="audio/i_get_money.mp3"></audio></div>
+      <div class="track"><h3>The Vent</h3><p>Dusty Fingers — the barbarian epic's heartbeat.</p><audio controls preload="none" src="audio/the_vent.mp3"></audio></div>
+      <div class="track"><h3>Candy Shop</h3><p>The track CANDY SHOP is sweetened with.</p><audio controls preload="none" src="audio/candy_shop.mp3"></audio></div>
+    </div>
+  </section>
+
+  <section id="films">
+    <h2>FILMS</h2>
+    <div class="rule"></div>
+    <p class="lede">Finished films from the studio include <strong>EXODUS</strong>, <strong>CANDY SHOP</strong>, <strong>MIRRORBALL</strong> — the Diana Ross disco fantasia — and <strong>REBIRTH</strong>, alongside the Midnight Apex episode films and the Wraith and Eleventh Hour shorts.</p>
+    <img class="shot" src="img/film_exodus.jpg" alt="EXODUS — a still from the film">
+    <p class="lede">Every film carries the same credit: <em>Produced and directed by Ledkiaf da God. Music produced by Ledkiaf da God.</em></p>
+  </section>
+
+  <section id="privacy" class="links">
+    <h2>PRIVACY</h2>
+    <div class="rule"></div>
+    <p><a href="privacy_asura.html">ASURA: The Channeler — Privacy Policy</a></p>
+    <p><a href="privacy_tarot.html">The Tarot Series — Privacy Policy</a></p>
+  </section>
+</main>
+
+<footer>
+  Bholenath Studios is the home of Ledkiaf Da God — game developer, author, and music producer since 1999.<br>
+  Contact: thebholenathstudios@gmail.com<br>
+  &copy; 2026 Bholenath Studios
+</footer>
+</div>
+
+<audio id="ambient" loop preload="auto" src="audio/ambient_exodus.mp3"></audio>
+<button id="soundbtn" aria-label="Toggle site music" style="position:fixed;right:14px;bottom:14px;z-index:9;background:rgba(5,3,15,.85);color:#E9B949;border:1px solid rgba(233,185,73,.6);border-radius:999px;padding:.5rem .95rem;font-family:Georgia,serif;letter-spacing:.12em;font-size:.75rem;cursor:pointer;">♪ MUSIC: OFF</button>
+<script>
+  var amb = document.getElementById('ambient'), sbtn = document.getElementById('soundbtn'), ambWanted = true, ambStarted = false;
+  amb.volume = 0.55;
+  function ambPlay(){ if (ambWanted && amb.paused) { amb.play().then(function(){ ambStarted = true; sbtn.textContent = '♪ MUSIC: ON'; }).catch(function(){}); } }
+  function ambStop(){ if (!amb.paused) amb.pause(); if (ambStarted) sbtn.textContent = '♪ MUSIC: OFF'; }
+  ambPlay();
+  document.addEventListener('pointerdown', function(e){ if (e.target === sbtn) return; if (!ambStarted && ambWanted) { ambPlay(); } }, { once:false });
+  sbtn.addEventListener('click', function(e){ e.stopPropagation(); if (!amb.paused) { ambWanted = false; ambStop(); } else { ambWanted = true; ambPlay(); } });
+  var jukes = document.querySelectorAll('.track audio');
+  jukes.forEach(function(j){
+    j.addEventListener('play', function(){ ambStop(); jukes.forEach(function(o){ if (o !== j && !o.paused) o.pause(); }); });
+    j.addEventListener('ended', function(){ ambPlay(); });
+  });
+</script>
+<script>
+  var c = document.getElementById('stars'), x = c.getContext('2d'), s = [], W, H;
+  function size(){ W = c.width = innerWidth; H = c.height = innerHeight; }
+  size(); addEventListener('resize', size);
+  for (var i = 0; i < 170; i++) s.push({ x: Math.random(), y: Math.random(), r: Math.random()*1.4+.3, p: Math.random()*6.28, v: .008+Math.random()*.02 });
+  (function tick(){
+    x.clearRect(0,0,W,H);
+    for (var i = 0; i < s.length; i++){ var st = s[i]; st.p += st.v;
+      x.globalAlpha = .35 + .65*Math.abs(Math.sin(st.p));
+      x.fillStyle = '#E9B949'; x.beginPath(); x.arc(st.x*W, st.y*H, st.r, 0, 6.29); x.fill(); }
+    x.globalAlpha = 1; requestAnimationFrame(tick);
+  })();
+</script>
+</body>
+</html>
