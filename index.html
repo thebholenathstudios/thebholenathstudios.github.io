@@ -61,6 +61,12 @@
   .deck img { width:100%; border-radius:8px; border:1px solid rgba(233,185,73,.4); box-shadow:0 10px 28px rgba(0,0,0,.55);
               transition:transform .3s ease, box-shadow .3s ease; }
   .deck:hover img { transform:translateY(-8px) scale(1.04); box-shadow:0 0 34px rgba(233,185,73,.5), 0 18px 34px rgba(0,0,0,.6); }
+  .faces { display:flex; flex-wrap:wrap; gap:.9rem; justify-content:center; margin-top:1.4rem; }
+  .face { width:104px; margin:0; }
+  .face img { width:100%; border-radius:7px; border:1px solid rgba(233,185,73,.4); box-shadow:0 8px 22px rgba(0,0,0,.55);
+              transition:transform .3s ease, box-shadow .3s ease; }
+  .face:hover img { transform:translateY(-6px) scale(1.05); box-shadow:0 0 30px rgba(233,185,73,.5), 0 16px 30px rgba(0,0,0,.6); }
+  .face figcaption { font-size:.66rem; }
   a { color:#E9B949; }
   .links p { margin:.35rem 0; }
   footer { text-align:center; color:#8d8570; font-size:.85rem; padding:0 1rem 2.6rem; position:relative; z-index:1; line-height:1.7; }
@@ -174,6 +180,24 @@
       <figure class="deck"><img src="img/back_norse.jpg" alt="The Norse Tarot card back"><figcaption>Norse</figcaption></figure>
       <figure class="deck"><img src="img/back_japanese.jpg" alt="The Japanese Tarot card back"><figcaption>Japanese</figcaption></figure>
     </div>
+    <p class="lede" style="margin-top:1.6rem;">From the decks — a taste of the faces:</p>
+    <div class="faces">
+      <figure class="face"><img src="img/demo_hindu_0.jpg" alt="The Hindu Tarot — Bholenath"><figcaption>Hindu · Bholenath</figcaption></figure>
+      <figure class="face"><img src="img/demo_hindu_10.jpg" alt="The Hindu Tarot — Kali, the Wheel of Fortune"><figcaption>Hindu · Kali, the Wheel</figcaption></figure>
+      <figure class="face"><img src="img/demo_hindu_13.jpg" alt="The Hindu Tarot — Yama, Death"><figcaption>Hindu · Yama</figcaption></figure>
+      <figure class="face"><img src="img/demo_haitian_0.jpg" alt="The Haitian Hoodoo Tarot — Bouki"><figcaption>Haitian · Bouki</figcaption></figure>
+      <figure class="face"><img src="img/demo_haitian_1.jpg" alt="The Haitian Hoodoo Tarot — Legba"><figcaption>Haitian · Legba</figcaption></figure>
+      <figure class="face"><img src="img/demo_haitian_13.jpg" alt="The Haitian Hoodoo Tarot — Baron Samedi, Death"><figcaption>Haitian · Baron Samedi</figcaption></figure>
+      <figure class="face"><img src="img/demo_egyptian_1.jpg" alt="The Egyptian Tarot — Thoth"><figcaption>Egyptian · Thoth</figcaption></figure>
+      <figure class="face"><img src="img/demo_egyptian_11.jpg" alt="The Egyptian Tarot — Ma'at, Justice"><figcaption>Egyptian · Ma'at</figcaption></figure>
+      <figure class="face"><img src="img/demo_egyptian_13.jpg" alt="The Egyptian Tarot — Anubis, Death"><figcaption>Egyptian · Anubis</figcaption></figure>
+      <figure class="face"><img src="img/demo_norse_1.jpg" alt="The Norse Tarot — Odin"><figcaption>Norse · Odin</figcaption></figure>
+      <figure class="face"><img src="img/demo_norse_13.jpg" alt="The Norse Tarot — Hel, Death"><figcaption>Norse · Hel</figcaption></figure>
+      <figure class="face"><img src="img/demo_norse_21.jpg" alt="The Norse Tarot — Yggdrasill, the World"><figcaption>Norse · Yggdrasill</figcaption></figure>
+      <figure class="face"><img src="img/demo_japanese_13.jpg" alt="The Japanese Tarot — Enma-o, Death"><figcaption>Japanese · Enma-o</figcaption></figure>
+      <figure class="face"><img src="img/demo_japanese_15.jpg" alt="The Japanese Tarot — Shuten-doji, the Devil"><figcaption>Japanese · Shuten-doji</figcaption></figure>
+      <figure class="face"><img src="img/demo_japanese_19.jpg" alt="The Japanese Tarot — Amaterasu, the Sun"><figcaption>Japanese · Amaterasu</figcaption></figure>
+    </div>
     <p class="lede" style="margin-top:1.2rem;"><strong>Coming first to Google Play.</strong></p>
   </section>
 
@@ -273,6 +297,11 @@
     <div class="rule"></div>
     <p class="lede">Finished films from the studio include <strong>EXODUS</strong>, <strong>CANDY SHOP</strong>, <strong>MIRRORBALL</strong> — the Diana Ross disco fantasia — and <strong>REBIRTH</strong>, alongside the Midnight Apex episode films and the Wraith and Eleventh Hour shorts.</p>
     <figure class="film"><video class="filmvid" controls preload="none" poster="img/film_exodus.jpg"><source src="video/exodus_film.mp4" type="video/mp4"></video><figcaption>EXODUS — The Film</figcaption></figure>
+    <figure class="film"><video class="filmvid" controls preload="none" poster="img/poster_mirrorball.jpg"><source src="video/mirrorball_film.mp4" type="video/mp4"></video><figcaption>MIRRORBALL — The Diana Ross Disco Fantasia</figcaption></figure>
+    <figure class="film"><video class="filmvid" controls preload="none" poster="img/poster_candyshop.jpg"><source src="video/candyshop_film.mp4" type="video/mp4"></video><figcaption>CANDY SHOP — A 1950s Horror Short</figcaption></figure>
+    <figure class="film"><video class="filmvid" controls preload="none" poster="img/poster_rebirth.jpg"><source src="video/rebirth_film.mp4" type="video/mp4"></video><figcaption>REBIRTH</figcaption></figure>
+    <figure class="film"><video class="filmvid" controls preload="none" poster="img/poster_moonfall.jpg"><source src="video/moonfall_film.mp4" type="video/mp4"></video><figcaption>MOONFALL — A Dark Fantasy</figcaption></figure>
+    <figure class="film"><video class="filmvid" controls preload="none" poster="img/poster_akhenaten.jpg"><source src="video/akhenaten_film.mp4" type="video/mp4"></video><figcaption>AKHENATEN — An Egyptian Gods Epic</figcaption></figure>
     <p class="lede">Every film carries the same credit: <em>Produced and directed by Ledkiaf da God. Music produced by Ledkiaf da God.</em></p>
   </section>
 
